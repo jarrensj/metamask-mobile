@@ -1,4 +1,4 @@
-import React, { createContext, useCallback, useMemo } from 'react';
+import React, { createContext, useCallback, useEffect, useMemo } from 'react';
 import { useSelector } from 'react-redux';
 import { BigNumber as EthersBigNumber } from 'ethers';
 
@@ -130,10 +130,17 @@ const useQuoteRequest = (params: UseQuoteRequestParams) => {
     debouncedUpdateQuoteParams({ isRefresh: true });
   }, [debouncedUpdateQuoteParams]);
 
+  useEffect(() => {
+    debouncedUpdateQuoteParams();
+
+    return () => {
+      debouncedUpdateQuoteParams.cancel();
+    };
+  }, [debouncedUpdateQuoteParams]);
+
   return useMemo(
     () => ({
       refreshQuotes,
-      debouncedUpdateQuoteParams,
     }),
     [refreshQuotes, debouncedUpdateQuoteParams],
   );
