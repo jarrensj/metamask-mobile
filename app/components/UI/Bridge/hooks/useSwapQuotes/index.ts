@@ -15,6 +15,10 @@ export const useSwapQuotes = (): SwapQuotesContextValue | null => {
   const featureId = useSwapsFeatureId();
 
   if (!MIGRATED_FEATURE_IDS.includes(featureId)) {
+    console.log('====useSwapQuotes', {
+      featureId,
+      MIGRATED_FEATURE_IDS,
+    });
     return null;
   }
 

@@ -598,11 +598,15 @@ export function useQuickBuyController(
   useIsGasIncluded7702Supported(sourceChainId);
 
   useEffect(() => {
-    if (sourceToken && destToken) {
-      dispatch(setSourceToken(sourceToken));
-      dispatch(setDestToken(destToken));
-    }
-  }, [sourceToken, destToken, dispatch]);
+    console.log(
+      '====useEffect setSourceToken and setDestToken',
+      Boolean(sourceToken),
+      Boolean(destToken),
+    );
+    sourceToken && dispatch(setSourceToken(sourceToken));
+    (destToken ?? positionTokenFromSetup) &&
+      dispatch(setDestToken(destToken ?? positionTokenFromSetup));
+  }, [sourceToken, destToken, positionTokenFromSetup, dispatch]);
 
   const hasInitializedRecipient = useRef(false);
   useRecipientInitialization(hasInitializedRecipient);

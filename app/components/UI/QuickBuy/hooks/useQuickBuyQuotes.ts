@@ -350,26 +350,17 @@ export function useQuickBuyQuotes({
     abortControllerRef.current?.abort();
 
     if (
-      !sourceToken ||
-      !destToken ||
-      !walletAddress ||
-      !sourceTokenAmount ||
-      sourceToken.decimals === undefined
+      !quoteParams.sourceToken ||
+      !quoteParams.destToken ||
+      !quoteParams.walletAddress ||
+      !quoteParams.sourceTokenAmount ||
+      quoteParams.sourceToken.decimals === undefined
     ) {
       resetQuotesIdle();
       return;
     }
 
-    const params = buildQuoteRequest({
-      sourceToken,
-      destToken,
-      sourceTokenAmount,
-      slippage,
-      walletAddress,
-      destAddress: destAddress ?? undefined,
-      gasIncluded,
-      gasIncluded7702,
-    });
+    const params = buildQuoteRequest(quoteParams);
 
     if (!params) {
       resetQuotesIdle();
@@ -406,7 +397,8 @@ export function useQuickBuyQuotes({
             [QuickBuyEventProperties.CAIP19]: analyticsContext.caip19,
             [QuickBuyEventProperties.AMOUNT_USD]:
               analyticsContext.amountUsd ?? 0,
-            [QuickBuyEventProperties.PAY_WITH_TOKEN]: sourceToken.symbol,
+            [QuickBuyEventProperties.PAY_WITH_TOKEN]:
+              quoteParams.sourceToken.symbol,
           }
         : null;
 
@@ -531,19 +523,12 @@ export function useQuickBuyQuotes({
       fireReceived(0);
     }
   }, [
-    sourceToken,
-    destToken,
-    sourceTokenAmount,
-    slippage,
-    walletAddress,
-    destAddress,
-    gasIncluded,
-    gasIncluded7702,
     shouldStream,
     resetQuotesIdle,
     analyticsContext,
     track,
     requestParamsKey,
+    quoteParams,
   ]);
 
   const debouncedFetchQuotes = useMemo(
